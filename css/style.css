@@ -1,0 +1,592 @@
+/* ---------- Couleurs et réglages de base ---------- */
+:root {
+  --noir: #111111;
+  --jaune: #ffd200;
+  --gris: #f3f3ee;
+  --texte: #222222;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--texte);
+  background: #ffffff;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--noir);
+  outline-offset: 3px;
+}
+
+/* Lien d'accès rapide au contenu (accessibilité) */
+.evitement {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--jaune);
+  color: var(--noir);
+  padding: 8px 16px;
+  border-radius: 8px;
+  z-index: 100;
+}
+
+.evitement:focus {
+  left: 8px;
+}
+
+/* ---------- En-tête et menu ---------- */
+header {
+  background: var(--noir);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.entete {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  color: var(--jaune);
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+nav a {
+  display: block;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  border-radius: 999px;
+}
+
+nav a:hover,
+nav a.actif {
+  background: var(--jaune);
+  color: var(--noir);
+}
+
+header :focus-visible {
+  outline-color: var(--jaune);
+}
+
+/* ---------- Bandeau du haut de page ---------- */
+.bandeau {
+  background: var(--noir);
+  color: #ffffff;
+  text-align: center;
+  padding: 56px 20px;
+}
+
+.bandeau h1 {
+  margin: 0 0 12px;
+  color: var(--jaune);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.bandeau p {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  color: #dddddd;
+}
+
+/* ---------- Contenu principal ---------- */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+h2 {
+  margin: 40px 0 16px;
+  padding-left: 12px;
+  border-left: 8px solid var(--jaune);
+  font-size: 1.8rem;
+}
+
+main > :first-child {
+  margin-top: 0;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+ul {
+  padding-left: 22px;
+}
+
+/* ---------- Cartes ---------- */
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.carte {
+  background: var(--gris);
+  border-top: 6px solid var(--jaune);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.carte p,
+.carte ul {
+  margin: 0 0 8px;
+}
+
+/* ---------- Images ---------- */
+.photo {
+  margin: 0 0 24px;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--gris);
+}
+
+.photo.large img {
+  height: 340px;
+}
+
+figcaption {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: #555555;
+}
+
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.galerie .photo {
+  margin: 0;
+}
+
+.galerie .photo img {
+  height: 220px;
+}
+
+.credits {
+  font-size: 0.9rem;
+  color: #555555;
+}
+
+/* ---------- Disposition texte + image ---------- */
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.deux-colonnes .photo {
+  margin: 0;
+}
+
+.profil {
+  grid-template-columns: minmax(220px, 340px) 1fr;
+  align-items: start;
+}
+
+.profil .photo img {
+  border: 6px solid var(--jaune);
+}
+
+/* ---------- Boutons ---------- */
+.bouton {
+  display: inline-block;
+  background: var(--jaune);
+  color: var(--noir);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 12px 26px;
+  border: 2px solid var(--jaune);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.bouton:hover {
+  background: var(--noir);
+  border-color: var(--noir);
+  color: var(--jaune);
+}
+
+.bouton.secondaire {
+  background: transparent;
+  border-color: var(--noir);
+}
+
+.bouton.secondaire:hover {
+  background: var(--noir);
+  color: var(--jaune);
+}
+
+/* ---------- Tableaux ---------- */
+.tableau {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 8px;
+}
+
+th {
+  background: var(--noir);
+  color: var(--jaune);
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #dddddd;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--gris);
+}
+
+/* ---------- Frise du programme ---------- */
+.frise {
+  list-style: none;
+  margin: 0 0 24px 10px;
+  padding: 0;
+  border-left: 4px solid var(--jaune);
+}
+
+.frise li {
+  position: relative;
+  padding: 0 0 26px 28px;
+}
+
+.frise li::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--jaune);
+  border: 4px solid var(--noir);
+}
+
+.frise p {
+  margin: 0;
+}
+
+.heure {
+  display: inline-block;
+  background: var(--noir);
+  color: var(--jaune);
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.note {
+  color: #666666;
+  font-style: italic;
+}
+
+/* ---------- Encadré et formulaire ---------- */
+.encadre {
+  background: var(--gris);
+  border-left: 8px solid var(--jaune);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 28px;
+}
+
+.formulaire fieldset {
+  border: 2px solid var(--gris);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 0 0 24px;
+}
+
+.formulaire legend {
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 0 10px;
+  background: var(--jaune);
+  border-radius: 6px;
+}
+
+.ligne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.formulaire label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  border: 2px solid #bbbbbb;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--noir);
+  outline: 3px solid var(--jaune);
+}
+
+.intitule {
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.choix {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.choix label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.case {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.case input {
+  margin-top: 6px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.case label {
+  font-weight: 400;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- Pied de page ---------- */
+footer {
+  background: var(--noir);
+  color: #cccccc;
+  text-align: center;
+  padding: 24px 20px;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 700px) {
+  .deux-colonnes {
+    grid-template-columns: 1fr;
+  }
+
+  .photo.large img {
+    height: 220px;
+  }
+
+  .bandeau {
+    padding: 40px 20px;
+  }
+}
+
+/* ---------- Ajouts : boutons dans le bandeau, sommaire ---------- */
+.bandeau .boutons,
+.boutons {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.bandeau .boutons {
+  margin: 24px auto 0;
+}
+
+.bandeau .bouton.secondaire {
+  color: var(--jaune);
+  border-color: var(--jaune);
+}
+
+.bandeau .bouton.secondaire:hover {
+  background: var(--jaune);
+  color: var(--noir);
+}
+
+.sommaire {
+  columns: 2;
+  margin: 0 0 20px;
+  padding-left: 22px;
+}
+
+.sommaire a {
+  font-weight: 600;
+}
+
+.encadre p {
+  margin: 0 0 8px;
+}
+
+@media (max-width: 700px) {
+  .sommaire {
+    columns: 1;
+  }
+}
+
+/* ---------- Offres et tarifs ---------- */
+.offres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.offre {
+  display: flex;
+  flex-direction: column;
+  background: var(--gris);
+  border-top: 6px solid var(--jaune);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.offre h3 {
+  margin-bottom: 4px;
+}
+
+.offre ul {
+  flex: 1;
+  margin: 8px 0 18px;
+}
+
+.offre .bouton {
+  text-align: center;
+}
+
+.prix {
+  margin: 4px 0;
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.prix small {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #555555;
+}
+
+.offre.vedette {
+  background: var(--noir);
+  color: #ffffff;
+}
+
+.offre.vedette .prix small {
+  color: #cccccc;
+}
+
+.etiquette {
+  align-self: flex-start;
+  background: var(--jaune);
+  color: var(--noir);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.deux-colonnes h2 {
+  margin-top: 0;
+}
+
+/* ---------- Grande photo d'accueil ---------- */
+.photo.hero img {
+  height: 460px;
+  object-position: 50% 52%;
+}
+
+@media (max-width: 700px) {
+  .photo.hero img {
+    height: 260px;
+  }
+}
